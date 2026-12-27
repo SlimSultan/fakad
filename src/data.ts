@@ -57,7 +57,7 @@ export const COMPANY = {
   rc: "RC-8903054",
   motto: "Quality • Integrity • Professionalism",
   address: "Plot 351, Cadastral Zone B03, Wuye, Abuja, Nigeria",
-  phones: ["+234 706 892 8350", "+234 901 157 8252", "0803 042 7314", "0813 341 7354"],
+  phones: ["+234 706 692 8350", "+234 901 157 8252"],
   emails: ["fakadengineeringcompany@gmail.com"],
   hours: "Mon – Sat: 8:00 AM – 6:00 PM",
   ceo: "Fatai Kazeem Drogba",

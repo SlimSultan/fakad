@@ -35,10 +35,10 @@ export default function Projects() {
                   </span> */}
                   <figcaption className="absolute inset-x-0 bottom-0 p-5">
                     <p className="text-sm font-bold leading-snug text-white">{p.title}</p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-brand-300">
+                    {/* <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-brand-300">
                       <MapPin className="h-3.5 w-3.5 shrink-0" />
                       {p.location}
-                    </p>
+                    </p> */}
                   </figcaption>
                 </figure>
               </Reveal>

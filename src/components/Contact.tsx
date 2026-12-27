@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { CheckCircle2, Clock, Mail, MapPin, Phone, Send, type LucideIcon } from "lucide-react";
 import { COMPANY } from "@/data";
 import { Reveal, SectionHeading } from "./ui";
+import emailjs from "@emailjs/browser";
 
 const inputCls =
   "w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-200";
@@ -45,10 +46,45 @@ function InfoCard({
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
+
+    setSending(true);
+    setError("");
+
+    const form = e.currentTarget;
+
+    try {
+      const response = await emailjs.send(
+       import.meta.env.VITE_EMAILJS_SERVICE_ID,
+       import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: (form.elements.namedItem("name") as HTMLInputElement).value,
+          email: (form.elements.namedItem("email") as HTMLInputElement).value,
+          phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
+          service: (form.elements.namedItem("service") as HTMLSelectElement).value,
+          message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+        },
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
+
+      console.log("EmailJS Response:", response);
+
+      setSent(true);
+      form.reset();
+
+    } catch (err) {
+      console.error("EmailJS Error:", err);
+      setError("Unable to send your message. Please try again later.");
+
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -77,7 +113,7 @@ export default function Contact() {
             <InfoCard
               icon={Phone}
               label="Phone Lines"
-              lines={[COMPANY.phones[0], COMPANY.phones[1], `${COMPANY.phones[2]} · ${COMPANY.phones[3]}`]}
+              lines={[COMPANY.phones[0], COMPANY.phones[1]]}
             />
             <InfoCard icon={Mail} label="Email" lines={COMPANY.emails} />
             <InfoCard icon={Clock} label="Working Hours" lines={[COMPANY.hours]} />
@@ -96,7 +132,7 @@ export default function Contact() {
                     will contact you within one business day.
                   </p>
                   <button
-                    onClick={() => setSent(false)}
+                    onClick={() => { setSent(false); setError(""); }}
                     className="mt-7 rounded-full bg-brand-600 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-brand-700"
                   >
                     Send another message
@@ -152,12 +188,23 @@ export default function Contact() {
                       className={`${inputCls} resize-none`}
                     />
                   </div>
+
+                  {error && (
+                    <div className="sm:col-span-2">
+                      <p className="text-sm font-medium text-red-600">{error}</p>
+                    </div>
+                  )}
+
                   <div className="sm:col-span-2">
                     <button
                       type="submit"
+                      disabled={sending}
                       className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 text-sm font-bold uppercase tracking-widest text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
                     >
-                      Send Message <Send className="h-4 w-4" />
+                      {sending ? "Sending..." : "Send Message"} 
+                      
+                      <Send className="h-4 w-4" />
+
                     </button>
                   </div>
                 </form>
