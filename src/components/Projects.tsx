@@ -95,7 +95,7 @@ export default function Projects() {
       {/* Message from CEO */}
       <section id="ceo" className="bg-sand-50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-20 rounded-3xl border border-brand-100 bg-gradient-to-br from-white via-brand-50 to-white p-8 shadow-xl shadow-brand-600/5 sm:p-12 lg:grid-cols-5">
+          <div className="grid items-center gap-20 rounded-3xl border border-brand-100 bg-gradient-to-br from-white via-brand-50 to-white p-4 min-[375px]:p-8 shadow-xl shadow-brand-600/5 sm:p-12 lg:grid-cols-5">
             <Reveal className="lg:col-span-2">
               <div className="relative mx-auto max-w-sm">
                 <img
@@ -103,14 +103,14 @@ export default function Projects() {
                   alt={`${COMPANY.ceo}, ${COMPANY.ceoRole} of FAKAD Engineering Company Ltd`}
                   className="aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-2xl"
                 />
-                <div className="absolute inset-x-4 -bottom-8 rounded-2xl bg-navy-900 px-4 py-3.5 text-center shadow-xl">
-                  <p className="font-display text-base font-extrabold uppercase tracking-wide text-white">
-                    {COMPANY.ceo}
-                  </p>
-                  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.25em] text-brand-300">
-                    {COMPANY.ceoRole} · FAKAD Engineering Company Ltd
-                  </p>
-                </div>
+               <div className="relative z-10 mx-4 -mt-6 rounded-2xl bg-navy-900 px-4 py-3.5 text-center shadow-xl">
+  <p className="font-display text-base font-extrabold uppercase tracking-wide text-white">
+    {COMPANY.ceo}
+  </p>
+  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.25em] text-brand-300">
+    {COMPANY.ceoRole} · FAKAD Engineering Company Ltd
+  </p>
+</div>
               </div>
             </Reveal>
             <div className="lg:col-span-3 lg:pl-6">
