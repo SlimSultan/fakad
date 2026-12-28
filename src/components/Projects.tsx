@@ -104,13 +104,13 @@ export default function Projects() {
                   className="aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-2xl"
                 />
                <div className="relative z-10 mx-4 -mt-6 rounded-2xl bg-navy-900 px-4 py-3.5 text-center shadow-xl">
-  <p className="font-display text-base font-extrabold uppercase tracking-wide text-white">
-    {COMPANY.ceo}
-  </p>
-  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.25em] text-brand-300">
-    {COMPANY.ceoRole} · FAKAD Engineering Company Ltd
-  </p>
-</div>
+                 <p className="font-display text-base font-extrabold uppercase tracking-wide text-white">
+                   {COMPANY.ceo}
+                 </p>
+                 <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.25em] text-brand-300">
+                   {COMPANY.ceoRole} · FAKAD Engineering Company Ltd
+                 </p>
+               </div>
               </div>
             </Reveal>
             <div className="lg:col-span-3 lg:pl-6">
