@@ -52,9 +52,9 @@ export default function HSE() {
           <div className="mt-8 space-y-4">
             {PILLARS.map((p, i) => (
               <Reveal key={p.title} delay={i * 110}>
-                <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:border-brand-400/40">
+                <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-brand-400/40">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white">
-                    <p.icon className="h-5 w-5" />
+                    <p.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-white">
@@ -71,15 +71,19 @@ export default function HSE() {
         <Reveal className="relative mb-12 lg:mb-0">
           <img
             src={IMG.ppa}
-            alt="FAKAD construction workers in safety gear collaborating on site"
+            alt="Construction workers wearing safety gear on site"
+             loading="lazy"
+             decoding="async"
             className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl"
           />
           <img
             src={IMG.atmosphere}
-            alt="Excavator working on a rural construction site"
+            alt="Excavator working on a construction site"
+            loading="lazy"
+            decoding="async"
             className="absolute -bottom-10 -left-4 hidden aspect-[4/3] w-52 rounded-2xl border-4 border-navy-950 object-cover shadow-xl sm:block"
           />
-          <div className="absolute -top-5 right-6 rounded-xl bg-brand-600 px-5 py-3 text-white shadow-lg">
+          <div className="absolute -top-3 right-3 rounded-xl bg-brand-600 px-3 py-2 text-white shadow-lg sm:-top-5 sm:right-6 sm:px-5 sm:py-3">
             <p className="font-display text-lg font-black leading-none">100%</p>
             <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-100">
               PPE compliance on site

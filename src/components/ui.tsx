@@ -11,6 +11,10 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(threshold = 0.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -41,7 +45,11 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      className={cn("reveal", inView && "is-visible", className)}
+      className={cn(
+        "reveal",
+        inView && "is-visible",
+        className
+      )}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
@@ -102,11 +110,13 @@ export function Logo({
   className?: string;
 }) {
   return (
-    <a href="#home" className={cn("flex items-center gap-3", className)}>
+    <a href="#home" className={cn("flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500",
+    className)}>
       <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-500 to-navy-800 shadow-lg shadow-brand-600/30">
        <img
                 src={IMG.logo}
                 alt="Modern city skyline at dusk"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
               />
         
@@ -149,8 +159,10 @@ export function MottoStrip({ className }: { className?: string }) {
   return (
     <div className={cn("overflow-hidden", className)}>
       <div className="animate-marquee flex w-max">
-        {Array.from({ length: 10 }).map((_, i) => (
-          <span key={i}>{phrase}</span>
+        {Array.from({ length: 4 }).map((_, i) => (
+          <span key={i} aria-hidden="true" >
+            {phrase}
+          </span>
         ))}
       </div>
     </div>
@@ -165,9 +177,13 @@ export function BackToTop() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  if (!show) return null;
   return (
     <button
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => {const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;    
+         window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth", });
+        }}
       aria-label="Back to top"
       className={cn(
         "fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/40 transition-all duration-300 hover:bg-brand-700",

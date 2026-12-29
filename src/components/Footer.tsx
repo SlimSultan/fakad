@@ -14,9 +14,9 @@ const BRAND_PATHS: Record<string, string> = {
 
 const SOCIALS = [
   { path: BRAND_PATHS.Facebook, label: "Facebook", url: "https://www.facebook.com/share/1A5WNUtEyx/" },
-  { path: BRAND_PATHS.X, label: "X (Twitter)" },
-  { path: BRAND_PATHS.Instagram, label: "Instagram" },
-  { path: BRAND_PATHS.LinkedIn, label: "LinkedIn" },
+  // { path: BRAND_PATHS.X, label: "X (Twitter)" },
+  // { path: BRAND_PATHS.Instagram, label: "Instagram" },
+  // { path: BRAND_PATHS.LinkedIn, label: "LinkedIn" },
 ];
 
 function FooterHeading({ children }: { children: string }) {
@@ -53,7 +53,7 @@ export default function Footer() {
                 aria-label={s.label}
                 className="grid h-9 w-9 place-items-center rounded-full bg-white/5 text-slate-300 transition hover:bg-brand-600 hover:text-white"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                <svg viewBox="0 0 24 24" fill="currentColor"  aria-hidden="true"  className="h-4 w-4">
                   <path d={s.path} />
                 </svg>
               </a>
@@ -66,7 +66,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-2.5 text-sm">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="transition-colors hover:text-brand-400">
+                <a href={l.href} className="transition-colors hover:text-brand-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-400">
                   {l.label}
                 </a>
               </li>
@@ -91,23 +91,29 @@ export default function Footer() {
           <FooterHeading>Contact Info</FooterHeading>
           <ul className="mt-5 space-y-3.5 text-sm">
             <li className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+              <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
               {COMPANY.address}
             </li>
             <li className="flex items-start gap-2.5">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+              <Phone aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
               <span>
-                {COMPANY.phones[0]}
+                <a href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`}>
+                  {COMPANY.phones[0]}
+                </a>
                 <br />
-                {COMPANY.phones[1]}
+                <a href={`tel:${COMPANY.phones[1].replace(/\s/g, "")}`}>
+                  {COMPANY.phones[1]}
+                </a>
               </span>
             </li>
             <li className="flex items-start gap-2.5">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
-              {COMPANY.emails[0]}
+              <Mail aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+              <a href={`mailto:${COMPANY.emails[0]}`} className="transition-colors hover:text-brand-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-400">
+                {COMPANY.emails[0]}
+              </a>
             </li>
             <li className="flex items-start gap-2.5">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+              <Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
               {COMPANY.hours}
             </li>
           </ul>

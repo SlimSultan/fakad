@@ -6,7 +6,7 @@ export default function Services() {
   return (
     <>
       {/* Area of operation */}
-      <section id="operation" className="bg-white py-20 sm:py-28">
+      <section id="operation" className="scroll-mt-24 bg-white py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <div className="order-2 lg:order-1">
             <Reveal>
@@ -36,7 +36,7 @@ export default function Services() {
                     className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-4 shadow-sm transition hover:border-brand-200 hover:shadow-md"
                   >
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600">
-                      <s.icon className="h-5 w-5" />
+                      <s.icon className="h-5 w-5" aria-hidden="true"/>
                     </span>
                     <span className="text-sm font-bold text-navy-900">{s.label}</span>
                   </li>
@@ -49,11 +49,15 @@ export default function Services() {
             <img
               src={IMG.reinforce}
               alt="Aerial view of a highway through green landscape"
+              loading="lazy"
+              decoding="async"
               className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl"
             />
             <img
               src={IMG.estate}
               alt="Aerial view of a residential estate"
+              loading="lazy"
+              decoding="async"
               className="absolute -bottom-8 -left-4 hidden aspect-[4/3] w-48 rounded-2xl border-4 border-white object-cover shadow-xl sm:block"
             />
             <div className="absolute -top-5 right-6 rounded-xl bg-brand-600 px-5 py-3 text-white shadow-lg">
@@ -67,7 +71,7 @@ export default function Services() {
       </section>
 
       {/* Services */}
-      <section id="services" className="relative bg-sand-50 py-20 sm:py-28">
+      <section id="services" className="relative scroll-mt-24 bg-sand-50 py-20 sm:py-28">
         <div className="bg-blueprint-light absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -106,6 +110,8 @@ export default function Services() {
                 <img
                   src={IMG.model}
                   alt="Construction cranes at sunset"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-900/70 to-navy-900/30" />
@@ -118,9 +124,9 @@ export default function Services() {
                   </p>
                   <a
                     href="#contact"
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-brand-500"
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   >
-                    Start Your Project <ArrowRight className="h-4 w-4" />
+                    Start Your Project <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -128,6 +134,8 @@ export default function Services() {
                 <img
                   src={IMG.bridge}
                   alt="Bridge construction over a river"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-navy-950/45" />
@@ -141,7 +149,7 @@ export default function Services() {
       </section>
 
       {/* Capacity / technical expertise */}
-      <section id="expertise" className="bg-white py-20 sm:py-28">
+      <section id="expertise" className="scroll-mt-24 bg-white py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           <div>
             <Reveal>
@@ -196,11 +204,15 @@ export default function Services() {
             <img
               src={IMG.bulldozer}
               alt="Bulldozer carrying out earthworks on site"
+              loading="lazy"
+              decoding="async"
               className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl"
             />
             <img
               src={IMG.excavator}
               alt="Excavator and crew working on a rural site"
+              loading="lazy"
+              decoding="async"
               className="absolute -bottom-10 -right-3 hidden aspect-[4/3] w-48 rounded-2xl border-4 border-white object-cover shadow-xl sm:block md:w-60"
             />
             <div className="absolute -top-5 left-6 rounded-xl bg-brand-600 px-5 py-3 text-white shadow-lg">

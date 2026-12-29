@@ -28,9 +28,9 @@ function InfoCard({
   lines: string[];
 }) {
   return (
-    <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:border-brand-400/40">
+    <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-brand-400/40">
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white">
-        <Icon className="h-5 w-5" />
+        <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <div>
         <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-300">{label}</p>
@@ -133,7 +133,7 @@ export default function Contact() {
                   </p>
                   <button
                     onClick={() => { setSent(false); setError(""); }}
-                    className="mt-7 rounded-full bg-brand-600 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-brand-700"
+                    className="mt-7 rounded-full bg-brand-600 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
                   >
                     Send another message
                   </button>
@@ -144,7 +144,7 @@ export default function Contact() {
                     <label htmlFor="name" className={labelCls}>
                       Full Name *
                     </label>
-                    <input id="name" name="name" required placeholder="Fatai Sulaimon" className={inputCls} />
+                    <input id="name" name="name" autoComplete="name" required placeholder="Your full name" className={inputCls} />
                   </div>
                   <div>
                     <label htmlFor="email" className={labelCls}>
@@ -154,6 +154,7 @@ export default function Contact() {
                       id="email"
                       name="email"
                       type="email"
+                      autoComplete="email"
                       required
                       placeholder="you@example.com"
                       className={inputCls}
@@ -163,7 +164,7 @@ export default function Contact() {
                     <label htmlFor="phone" className={labelCls}>
                       Phone Number
                     </label>
-                    <input id="phone" name="phone" type="tel" placeholder="+234 ..." className={inputCls} />
+                    <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+234 ..." className={inputCls} />
                   </div>
                   <div>
                     <label htmlFor="service" className={labelCls}>
@@ -191,7 +192,7 @@ export default function Contact() {
 
                   {error && (
                     <div className="sm:col-span-2">
-                      <p className="text-sm font-medium text-red-600">{error}</p>
+                      <p role="alert" className="text-sm font-medium text-red-600">{error}</p>
                     </div>
                   )}
 
@@ -199,7 +200,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={sending}
-                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 text-sm font-bold uppercase tracking-widest text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 text-sm font-bold uppercase tracking-widest text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
                     >
                       {sending ? "Sending..." : "Send Message"} 
                       

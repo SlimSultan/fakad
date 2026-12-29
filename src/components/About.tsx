@@ -6,7 +6,7 @@ function CardHeader({ icon: Icon, title }: { icon: LucideIcon; title: string }) 
   return (
     <div className="flex items-center gap-4">
       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-900/40">
-        <Icon className="h-6 w-6" />
+        <Icon className="h-6 w-6" aria-hidden="true" />
       </span>
       <h3 className="font-display text-lg font-extrabold uppercase tracking-wide text-white">
         {title}
@@ -43,11 +43,15 @@ export default function About() {
             <img
               src={IMG.about}
               alt="FAKAD engineers in hard hats reviewing plans on site"
+              loading="lazy"
+              decoding="async"
               className="relative aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl"
             />
             <img
               src={IMG.story}
               alt="Building under construction"
+              loading="lazy"
+              decoding="async"
               className="absolute -bottom-10 -right-3 hidden aspect-square w-44 rounded-2xl border-4 border-white object-cover shadow-xl sm:block md:w-56"
             />
             <div className="absolute -bottom-8 left-5 rounded-2xl bg-navy-900 px-6 py-4 shadow-xl">
@@ -101,7 +105,7 @@ export default function About() {
                     key={t}
                     className="flex items-center gap-2.5 text-sm font-semibold text-navy-900"
                   >
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-brand-600" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-brand-600"  aria-hidden="true" />
                     {t}
                   </li>
                 ))}
@@ -110,9 +114,9 @@ export default function About() {
             <Reveal delay={300}>
               <a
                 href="#projects"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-brand-600"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-brand-600  focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
               >
-                See Our Project Experience <CheckCircle2 className="h-4 w-4" />
+                See Our Project Experience <CheckCircle2 className="h-4 w-4"  aria-hidden="true" />
               </a>
             </Reveal>
           </div>
@@ -173,7 +177,7 @@ export default function About() {
               </div>
             </Reveal>
             <Reveal delay={300}>
-              <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:border-brand-400/50">
+              <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-8 sm:p-8 transition hover:border-brand-400/50">
                 <CardHeader icon={ThumbsUp} title="Why Choose Us" />
                 <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                   {WHY_US.map((w) => (
@@ -181,7 +185,7 @@ export default function About() {
                       key={w}
                       className="flex items-start gap-2 text-[13px] font-medium leading-snug text-slate-200"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
                       {w}
                     </li>
                   ))}

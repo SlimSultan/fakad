@@ -55,7 +55,8 @@ export default function Hero() {
       <section id="home" className="relative flex min-h-screen items-center overflow-hidden bg-navy-950">
         <img
           src={IMG.hero}
-          alt="Modern city skyline at dusk"
+          alt="FAKAD Engineering project"
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/85 to-navy-800/50" />
@@ -65,7 +66,7 @@ export default function Hero() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-44 pt-36 sm:px-6 lg:px-8">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/40 bg-brand-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-300">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-brand-400" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-brand-400 motion-reduce:animate-none" />
               RC-8903054 · Registered Engineering Company
             </span>
           </Reveal>
@@ -102,7 +103,7 @@ export default function Hero() {
                 className="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-xl shadow-brand-600/40 transition hover:bg-brand-500"
               >
                 Explore Our Services
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight aria-hidden="true"  className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
                 href="#contact"
@@ -117,9 +118,9 @@ export default function Hero() {
         <a
           href="#about"
           aria-label="Scroll down"
-          className="absolute bottom-24 left-1/2 z-10 -translate-x-1/2 text-white/70 transition-colors hover:text-white"
+          className="absolute bottom-24 left-1/2 z-10 -translate-x-1/2 text-white/70 transition-colors hover:text-white  focus-visible:outline-2 focus-visible:outline-white md:block"
         >
-          <ChevronDown className="animate-bounce-soft h-8 w-8" />
+          <ChevronDown  aria-hidden="true" className="animate-bounce-soft h-8 w-8 motion-reduce:animate-none" />
         </a>
 
         <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-r from-brand-700 via-brand-600 to-brand-500 shadow-lg">

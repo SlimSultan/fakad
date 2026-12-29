@@ -6,7 +6,7 @@ export default function Projects() {
   return (
     <>
       {/* Professional project experience */}
-      <section id="projects" className="bg-white py-20 sm:py-28">
+      <section id="projects" className="scroll-mt-24 bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -27,6 +27,8 @@ export default function Projects() {
                   <img
                     src={p.img}
                     alt={p.title}
+                     loading="lazy"
+                     decoding="async"
                     className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/20 to-transparent" />
@@ -66,7 +68,7 @@ export default function Projects() {
                       key={k}
                       className="flex items-start gap-2.5 text-sm font-medium leading-snug text-slate-600"
                     >
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+                      <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
                       {k}
                     </li>
                   ))}
@@ -78,6 +80,8 @@ export default function Projects() {
                 <img
                   src={IMG.handshake}
                   alt="Clients and partners shaking hands after a successful meeting"
+                   loading="lazy"
+                   decoding="async"
                   className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl"
                 />
                 <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy-900 px-6 py-3 shadow-xl">
@@ -93,21 +97,23 @@ export default function Projects() {
       </section>
 
       {/* Message from CEO */}
-      <section id="ceo" className="bg-sand-50 py-20 sm:py-28">
+      <section id="ceo" className="scroll-mt-24 bg-sand-50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-20 rounded-3xl border border-brand-100 bg-gradient-to-br from-white via-brand-50 to-white p-4 min-[375px]:p-8 shadow-xl shadow-brand-600/5 sm:p-12 lg:grid-cols-5">
             <Reveal className="lg:col-span-2">
               <div className="relative mx-auto max-w-sm">
                 <img
                   src={IMG.ceo}
-                  alt={`${COMPANY.ceo}, ${COMPANY.ceoRole} of FAKAD Engineering Company Ltd`}
+                  alt={`Portrait of ${COMPANY.ceo}`}
+                   loading="lazy"
+                   decoding="async"
                   className="aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-2xl"
                 />
                <div className="relative z-10 mx-4 -mt-6 rounded-2xl bg-navy-900 px-4 py-3.5 text-center shadow-xl">
                  <p className="font-display text-base font-extrabold uppercase tracking-wide text-white">
                    {COMPANY.ceo}
                  </p>
-                 <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.25em] text-brand-300">
+                 <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-300 sm:tracking-[0.25em]">
                    {COMPANY.ceoRole} · FAKAD Engineering Company Ltd
                  </p>
                </div>
@@ -126,7 +132,7 @@ export default function Projects() {
                 />
               </Reveal>
               <Reveal delay={120}>
-                <Quote className="mt-6 h-10 w-10 rotate-180 text-brand-300" fill="currentColor" />
+                <Quote aria-hidden="true" className="mt-6 h-10 w-10 rotate-180 text-brand-300" fill="currentColor" />
                 <blockquote className="mt-4 space-y-4 text-base leading-relaxed text-slate-600 sm:text-lg">
                   <p>
                     At <strong className="font-bold text-navy-900">FAKAD Engineering Company Ltd</strong>,

@@ -29,21 +29,23 @@ export default function Navbar() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
           <div className="flex items-center gap-5">
             <span className="hidden items-center gap-1.5 lg:flex">
-              <MapPin className="h-3.5 w-3.5 text-brand-400" />
+              <MapPin className="h-3.5 w-3.5 text-brand-400"  aria-hidden="true" />
               {COMPANY.address}
             </span>
             <a
               href={`tel:${COMPANY.phones[0]}`}
               className="flex items-center gap-1.5 transition-colors hover:text-white"
+              aria-label={`Call ${COMPANY.phones[0]}`}
             >
-              <Phone className="h-3.5 w-3.5 text-brand-400" />
+              <Phone className="h-3.5 w-3.5 text-brand-400" aria-hidden="true" />
               {COMPANY.phones[0]}
             </a>
             <a
               href={`mailto:${COMPANY.emails[0]}`}
               className="hidden items-center gap-1.5 transition-colors hover:text-white xl:flex"
+              aria-label={`Email ${COMPANY.emails[0]}`}
             >
-              <Mail className="h-3.5 w-3.5 text-brand-400" />
+              <Mail className="h-3.5 w-3.5 text-brand-400" aria-hidden="true" />
               {COMPANY.emails[0]}
             </a>
           </div>
@@ -58,9 +60,10 @@ export default function Navbar() {
 
       {/* Main nav */}
       <nav
+       aria-label="Main navigation"
         className={cn(
           "transition-all duration-300",
-          solid ? "bg-white/95 shadow-lg shadow-navy-900/10 backdrop-blur-md" : "bg-transparent",
+          solid ? "bg-white/95 shadow-lg shadow-navy-900/10" : "bg-transparent",
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
@@ -71,7 +74,7 @@ export default function Navbar() {
                 <a
                   href={l.href}
                   className={cn(
-                    "text-[13px] font-bold uppercase tracking-wider transition-colors hover:text-brand-500",
+                    "text-[13px] font-bold uppercase tracking-wider transition-colors hover:text-brand-500  focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500",
                     solid ? "text-navy-900" : "text-white/90",
                   )}
                 >
@@ -85,27 +88,32 @@ export default function Navbar() {
               href="#contact"
               className="hidden items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-[13px] font-bold uppercase tracking-wider text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 sm:flex"
             >
-              Get a Quote <ArrowRight className="h-4 w-4" />
+              Get a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <button
+            type="button"
               onClick={() => setOpen((v) => !v)}
-              aria-label="Toggle menu"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
               className={cn(
                 "grid h-10 w-10 place-items-center rounded-lg border lg:hidden",
+                "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500",
                 solid ? "border-slate-200 text-navy-900" : "border-white/30 text-white",
               )}
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
 
         {/* Mobile panel */}
         <div
-          className={cn(
-            "overflow-hidden bg-white shadow-xl transition-all duration-300 lg:hidden",
-            open ? "max-h-[28rem]" : "max-h-0",
-          )}
+           id="mobile-menu"
+            className={cn(
+              "bg-white shadow-xl lg:hidden",
+             !open && "hidden",
+            )}
         >
           <ul className="space-y-1 px-4 py-4">
             {NAV_LINKS.map((l) => (
