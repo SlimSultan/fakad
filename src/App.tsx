@@ -1,3 +1,4 @@
+import NewYearIntro from "./components/NewYearIntro";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -11,6 +12,7 @@ import { BackToTop } from "@/components/ui";
 export default function App() {
   return (
     <div className="min-h-screen bg-white font-sans text-slate-600">
+      <NewYearIntro />
       <Navbar />
       <main>
         <Hero />

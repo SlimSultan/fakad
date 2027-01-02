@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import { IMG, STATS, type Stat } from "@/data";
 import { MottoStrip, Reveal, useInView } from "./ui";
 
@@ -62,7 +62,54 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/85 to-navy-800/50" />
         <div className="bg-blueprint absolute inset-0 opacity-60" />
         <div className="absolute -right-24 top-1/4 hidden h-96 w-96 rotate-45 rounded-[3rem] border-[30px] border-brand-500/10 lg:block" />
+         {/* New Year Celebration Card */}
+<div className="absolute right-8 top-1/2 z-20 hidden -translate-y-1/2 lg:block xl:right-16">
+  <div className="relative w-[320px] overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-xl">
 
+    {/* Decorative glow */}
+    <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand-400/20 blur-3xl" />
+
+    <div className="relative">
+      <span className="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-brand-500/20 text-brand-300">
+        <Sparkles className="h-8 w-8" />
+      </span>
+
+      <p className="text-xs font-bold uppercase tracking-[0.3em] text-brand-300">
+        A New Beginning
+      </p>
+
+      <h2 className="mt-3 font-display text-4xl font-black leading-tight text-white">
+        HAPPY
+        <br />
+        NEW YEAR
+        <span className="mt-1 block text-5xl text-brand-400">
+          2027
+        </span>
+      </h2>
+
+      <div className="my-5 h-1 w-16 rounded-full bg-brand-500" />
+
+      <p className="text-sm leading-relaxed text-slate-200">
+        A new year brings new opportunities, greater possibilities,
+        and fresh beginnings.
+      </p>
+
+      <p className="mt-4 text-sm font-semibold leading-relaxed text-white">
+        May we continue building excellence, engineering possibilities,
+        and creating a lasting impact.
+      </p>
+
+      <div className="mt-6 border-t border-white/20 pt-5">
+        <p className="text-xs font-bold uppercase tracking-widest text-brand-300">
+          FAKAD Engineering Company Ltd
+        </p>
+        <p className="mt-1 text-xs text-slate-300">
+          Quality · Integrity · Professionalism
+        </p>
+      </div>
+      </div>
+      </div>
+    </div> 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-44 pt-36 sm:px-6 lg:px-8">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/40 bg-brand-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-300">
